@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TradeMode</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07080c;--surface:#0e1018;--surface2:#141720;--border:#1c2030;
+  --accent:#00e5ff;--green:#00ff88;--red:#ff3360;--amber:#ffcc00;
+  --text:#c8d0e0;--dim:#55607a;
+  --mono:'JetBrains Mono',monospace;--head:'Rajdhani',sans-serif;
+}
+body{width:420px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:12px;overflow:hidden}
+
+/* HEADER */
+.header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,#0e1018,#0b0e16)}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-text{font-family:var(--head);font-size:18px;font-weight:700;letter-spacing:3px;color:#fff}
+.logo-text span{color:var(--accent)}
+.badge{font-size:9px;color:var(--dim);letter-spacing:1px;border:1px solid var(--border);padding:2px 6px;border-radius:2px}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid var(--border);background:var(--surface)}
+.tab{flex:1;padding:8px 0;text-align:center;font-family:var(--head);font-size:11px;font-weight:600;letter-spacing:1.5px;color:var(--dim);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;user-select:none}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* PANELS */
+.panel{display:none;padding:13px 14px;height:490px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.panel.active{display:block}
+
+/* FORM */
+label{display:block;font-size:9.5px;color:var(--dim);letter-spacing:1.2px;margin-bottom:4px;margin-top:10px;text-transform:uppercase}
+label:first-child{margin-top:0}
+input,select{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:12px;padding:7px 10px;border-radius:3px;outline:none;transition:border-color .15s;-webkit-appearance:none}
+input:focus,select:focus{border-color:var(--accent)}
+select option{background:var(--surface2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:none;border-radius:3px;font-family:var(--head);font-weight:600;letter-spacing:1.5px;cursor:pointer;transition:all .15s;text-transform:uppercase}
+.btn-primary{background:var(--accent);color:#000;width:100%;padding:9px;font-size:12px;margin-top:12px}
+.btn-primary:hover{background:#33ecff;transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,229,255,.2)}
+.btn-sm{padding:6px 11px;font-size:10px;background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-sm:hover{border-color:var(--accent);color:var(--accent)}
+.btn-danger{background:transparent;color:var(--red);border:1px solid rgba(255,51,96,.35);padding:3px 7px;font-size:9px}
+.btn-danger:hover{background:rgba(255,51,96,.1)}
+
+/* RESULT */
+.result-box{margin-top:12px;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px}
+.result-box.hidden{display:none}
+.rrow{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--border)}
+.rrow:last-child{border-bottom:none}
+.rlabel{font-size:9.5px;color:var(--dim);letter-spacing:1px}
+.rval{font-size:13px;font-weight:600}
+.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.cyan{color:var(--accent)}
+
+/* SECTION */
+.sec{font-family:var(--head);font-size:10px;font-weight:600;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin:13px 0 7px;display:flex;align-items:center;gap:8px}
+.sec::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* JOURNAL */
+.j-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:4px}
+.jcard{background:var(--surface2);border:1px solid var(--border);border-radius:3px;padding:8px;text-align:center}
+.jcard .v{font-size:14px;font-weight:700}
+.jcard .l{font-size:9px;color:var(--dim);letter-spacing:1px;margin-top:2px;text-transform:uppercase}
+.tcard{background:var(--surface2);border:1px solid var(--border);border-radius:3px;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin-bottom:6px}
+.tsym{font-family:var(--head);font-size:14px;font-weight:700;color:#fff}
+.tmeta{font-size:10px;color:var(--dim);margin-top:2px}
+.tpnl{font-size:14px;font-weight:700;text-align:right}
+.badge-buy{display:inline-block;padding:1px 6px;border-radius:20px;font-size:9px;font-weight:600;letter-spacing:1px;background:rgba(0,255,136,.15);color:var(--green)}
+.badge-sell{display:inline-block;padding:1px 6px;border-radius:20px;font-size:9px;font-weight:600;letter-spacing:1px;background:rgba(255,51,96,.15);color:var(--red)}
+
+/* ALERT ITEMS */
+.aitem{background:var(--surface2);border:1px solid var(--border);border-radius:3px;padding:8px 10px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.aitem.hit{border-color:rgba(0,255,136,.3);opacity:.7}
+.aitem.near{border-color:rgba(255,204,0,.5)}
+.asym{font-family:var(--head);font-size:14px;font-weight:700;color:#fff}
+.ameta{font-size:10px;color:var(--dim);margin-top:2px}
+.aprice{color:var(--amber)}
+
+/* PRICE MOVEMENT */
+.price-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600}
+.pill-up{background:rgba(0,255,136,.12);color:var(--green);border:1px solid rgba(0,255,136,.3)}
+.pill-down{background:rgba(255,51,96,.12);color:var(--red);border:1px solid rgba(255,51,96,.3)}
+.pill-flat{background:rgba(85,96,122,.12);color:var(--dim);border:1px solid var(--border)}
+
+/* CHART PANEL */
+.chart-controls{display:flex;gap:7px;align-items:flex-end;margin-bottom:10px}
+.chart-controls input{flex:1}
+.chart-controls select{width:90px}
+.chart-box{background:var(--surface2);border:1px solid var(--border);border-radius:4px;overflow:hidden;position:relative}
+canvas{display:block}
+.chart-info{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-top:1px solid var(--border)}
+.cprice{font-family:var(--head);font-size:20px;font-weight:700;color:#fff}
+.cchange{font-size:11px;font-weight:600}
+.chart-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border-top:1px solid var(--border)}
+.cstat{text-align:center;padding:6px 4px;background:var(--surface2);border-right:1px solid var(--border)}
+.cstat:last-child{border-right:none}
+.cstat .cv{font-size:11px;font-weight:600;color:var(--text)}
+.cstat .cl{font-size:8.5px;color:var(--dim);letter-spacing:.8px;margin-top:1px;text-transform:uppercase}
+.chart-placeholder{display:flex;align-items:center;justify-content:center;height:200px;color:var(--dim);font-size:11px;flex-direction:column;gap:8px}
+.loading-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.interval-btns{display:flex;gap:4px;margin-bottom:8px}
+.ibtn{padding:3px 9px;font-size:10px;font-family:var(--head);font-weight:600;letter-spacing:1px;background:var(--surface2);color:var(--dim);border:1px solid var(--border);border-radius:2px;cursor:pointer;transition:all .15s}
+.ibtn:hover{color:var(--text)}
+.ibtn.active{background:rgba(0,229,255,.1);color:var(--accent);border-color:var(--accent)}
+.hint{font-size:9.5px;color:var(--dim);margin-top:6px;line-height:1.5}
+.err{color:var(--red);font-size:10.5px;margin-top:7px;padding:5px 9px;background:rgba(255,51,96,.07);border:1px solid rgba(255,51,96,.2);border-radius:3px;display:none}
+.empty{text-align:center;color:var(--dim);font-size:10.5px;padding:20px 0;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+      <polygon points="11,1 21,6 21,16 11,21 1,16 1,6" fill="none" stroke="#00e5ff" stroke-width="1.4"/>
+      <polygon points="11,5 17,8.5 17,15.5 11,19 5,15.5 5,8.5" fill="#00e5ff" opacity="0.12"/>
+      <polyline points="5,16 8.5,11 12,13 17,7" stroke="#00e5ff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="logo-text">TRADE<span>MODE</span></span>
+  </div>
+  <span class="badge">NSE &middot; BSE &middot; CRYPTO</span>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="chart">CHART</div>
+  <div class="tab" data-tab="alerts">ALERTS</div>
+  <div class="tab" data-tab="calc">CALC</div>
+  <div class="tab" data-tab="journal">JOURNAL</div>
+</div>
+
+<!-- ═══ CHART ═══ -->
+<div class="panel active" id="panel-chart">
+  <div class="chart-controls">
+    <div style="flex:1">
+      <label>Symbol</label>
+      <input type="text" id="c-symbol" placeholder="RELIANCE.NS / bitcoin" value="">
+    </div>
+    <div>
+      <label>Type</label>
+      <select id="c-type">
+        <option value="stock">Stock</option>
+        <option value="crypto">Crypto</option>
+      </select>
+    </div>
+    <button class="btn btn-sm" id="c-load" style="margin-bottom:0;height:32px">LOAD</button>
+  </div>
+
+  <div class="interval-btns" id="interval-btns">
+    <button class="ibtn active" data-interval="5m" data-range="1d">5M</button>
+    <button class="ibtn" data-interval="15m" data-range="5d">15M</button>
+    <button class="ibtn" data-interval="1h" data-range="1mo">1H</button>
+    <button class="ibtn" data-interval="1d" data-range="6mo">1D</button>
+  </div>
+
+  <div class="chart-box" id="chart-box">
+    <div class="chart-placeholder" id="chart-placeholder">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <polyline points="2,24 9,16 14,19 22,10 30,14" stroke="#1c2030" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Enter a symbol and click LOAD</span>
+    </div>
+    <canvas id="chart-canvas" width="392" height="200" style="display:none"></canvas>
+    <div class="chart-info" id="chart-info" style="display:none">
+      <div>
+        <div class="cprice" id="c-price">&#x20b9;0</div>
+        <div style="font-size:9.5px;color:var(--dim);margin-top:2px" id="c-sym-label">—</div>
+      </div>
+      <div style="text-align:right">
+        <div class="cchange" id="c-change">—</div>
+        <div style="font-size:9px;color:var(--dim);margin-top:2px" id="c-updated">—</div>
+      </div>
+    </div>
+    <div class="chart-stats" id="chart-stats" style="display:none">
+      <div class="cstat"><div class="cv" id="cs-open">—</div><div class="cl">Open</div></div>
+      <div class="cstat"><div class="cv green" id="cs-high">—</div><div class="cl">High</div></div>
+      <div class="cstat"><div class="cv red" id="cs-low">—</div><div class="cl">Low</div></div>
+      <div class="cstat"><div class="cv" id="cs-vol">—</div><div class="cl">Volume</div></div>
+    </div>
+  </div>
+  <div class="err" id="chart-err"></div>
+  <p class="hint">NSE: RELIANCE.NS &nbsp;TCS.NS &nbsp;NIFTY50=F<br>Crypto: bitcoin &nbsp;ethereum &nbsp;solana</p>
+</div>
+
+<!-- ═══ ALERTS ═══ -->
+<div class="panel" id="panel-alerts">
+  <div class="sec">NEW ALERT</div>
+  <div class="g2">
+    <div><label>Symbol / Coin</label><input type="text" id="a-symbol" placeholder="RELIANCE.NS / bitcoin"></div>
+    <div><label>Type</label><select id="a-type"><option value="stock">Stock (NSE/BSE)</option><option value="crypto">Crypto</option></select></div>
+  </div>
+  <div class="g2">
+    <div><label>Target Price (&#x20b9;)</label><input type="number" id="a-price" placeholder="2500.00"></div>
+    <div><label>Condition</label>
+      <select id="a-cond">
+        <option value="above">&#x2191; Price goes ABOVE</option>
+        <option value="below">&#x2193; Price goes BELOW</option>
+      </select>
+    </div>
+  </div>
+  <div class="err" id="alert-err"></div>
+  <button class="btn btn-primary" id="alert-btn">&#x1F514; SET ALERT</button>
+  <p class="hint">Background checks every 60s. Keep Chrome open.<br>Live price shown next to each alert.</p>
+
+  <div class="sec">ACTIVE ALERTS</div>
+  <div id="alert-list"><div class="empty">NO ALERTS SET</div></div>
+</div>
+
+<!-- ═══ CALC ═══ -->
+<div class="panel" id="panel-calc">
+  <div class="g2">
+    <div><label>Capital (&#x20b9;)</label><input type="number" id="capital" placeholder="100000"></div>
+    <div><label>Risk Per Trade (%)</label><input type="number" id="risk-pct" value="2" step="0.5"></div>
+  </div>
+  <div class="g2">
+    <div><label>Entry Price (&#x20b9;)</label><input type="number" id="entry" placeholder="500.00" step="0.05"></div>
+    <div><label>Stop Loss (&#x20b9;)</label><input type="number" id="stoploss" placeholder="480.00" step="0.05"></div>
+  </div>
+  <div class="g2">
+    <div><label>Target Price (&#x20b9;)</label><input type="number" id="target" placeholder="540.00" step="0.05"></div>
+    <div><label>Segment</label>
+      <select id="segment">
+        <option>Equity Intraday</option><option>Equity Delivery</option>
+        <option>Futures</option><option>Crypto</option>
+      </select>
+    </div>
+  </div>
+  <div class="err" id="calc-err"></div>
+  <button class="btn btn-primary" id="calc-btn">&#x26A1; CALCULATE POSITION</button>
+  <div class="result-box hidden" id="calc-result">
+    <div class="rrow"><span class="rlabel">POSITION SIZE</span><span class="rval cyan" id="r-qty">—</span></div>
+    <div class="rrow"><span class="rlabel">MAX RISK (&#x20b9;)</span><span class="rval red" id="r-risk">—</span></div>
+    <div class="rrow"><span class="rlabel">POTENTIAL PROFIT (&#x20b9;)</span><span class="rval green" id="r-profit">—</span></div>
+    <div class="rrow"><span class="rlabel">RISK : REWARD</span><span class="rval amber" id="r-rr">—</span></div>
+    <div class="rrow"><span class="rlabel">CAPITAL DEPLOYED (&#x20b9;)</span><span class="rval" id="r-invested">—</span></div>
+    <div class="rrow"><span class="rlabel">SL DISTANCE</span><span class="rval" id="r-sldist">—</span></div>
+  </div>
+</div>
+
+<!-- ═══ JOURNAL ═══ -->
+<div class="panel" id="panel-journal">
+  <div class="j-summary">
+    <div class="jcard"><div class="v" id="j-total">&#x20b9;0</div><div class="l">Total P&amp;L</div></div>
+    <div class="jcard"><div class="v green" id="j-wins">0</div><div class="l">Wins</div></div>
+    <div class="jcard"><div class="v red" id="j-losses">0</div><div class="l">Losses</div></div>
+  </div>
+  <div class="sec">LOG TRADE</div>
+  <div class="g2">
+    <div><label>Symbol</label><input type="text" id="j-symbol" placeholder="RELIANCE / BTC"></div>
+    <div><label>Direction</label><select id="j-type"><option value="BUY">BUY (Long)</option><option value="SELL">SELL (Short)</option></select></div>
+  </div>
+  <div class="g3">
+    <div><label>Entry (&#x20b9;)</label><input type="number" id="j-entry" placeholder="500"></div>
+    <div><label>Exit (&#x20b9;)</label><input type="number" id="j-exit" placeholder="540"></div>
+    <div><label>Qty</label><input type="number" id="j-qty" placeholder="10"></div>
+  </div>
+  <label>Notes (optional)</label>
+  <input type="text" id="j-notes" placeholder="Breakout trade, volume spike...">
+  <div class="err" id="journal-err"></div>
+  <button class="btn btn-primary" id="log-btn">+ LOG TRADE</button>
+  <div class="sec">HISTORY</div>
+  <div id="journal-list"><div class="empty">NO TRADES LOGGED YET</div></div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
